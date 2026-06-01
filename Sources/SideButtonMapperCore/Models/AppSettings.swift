@@ -5,14 +5,14 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var suppressOriginalEvents: Bool
     public var launchAtLogin: Bool
     public var selectedDevice: DeviceMatcher
-    public var bindings: [SharkBinding]
+    public var bindings: [SideButtonBinding]
 
     public init(
         isRemappingEnabled: Bool = true,
         suppressOriginalEvents: Bool = true,
         launchAtLogin: Bool = false,
         selectedDevice: DeviceMatcher = .externalHIDDevice,
-        bindings: [SharkBinding] = SharkBinding.defaultBindings
+        bindings: [SideButtonBinding] = SideButtonBinding.defaultBindings
     ) {
         self.isRemappingEnabled = isRemappingEnabled
         self.suppressOriginalEvents = suppressOriginalEvents
@@ -25,11 +25,11 @@ public struct AppSettings: Codable, Equatable, Sendable {
 
     public func normalized() -> AppSettings {
         var copy = self
-        if copy.selectedDevice == .attackSharkX6Receiver {
+        if copy.selectedDevice == .legacyWirelessReceiver {
             copy.selectedDevice = .externalHIDDevice
         }
         for slot in BindingSlot.allCases where !copy.bindings.contains(where: { $0.id == slot }) {
-            if let defaultBinding = SharkBinding.defaultBindings.first(where: { $0.id == slot }) {
+            if let defaultBinding = SideButtonBinding.defaultBindings.first(where: { $0.id == slot }) {
                 copy.bindings.append(defaultBinding)
             }
         }

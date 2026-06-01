@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct SharkKeysApp: App {
+struct SideButtonMapperApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var controller = AppController()
 
@@ -12,11 +12,11 @@ struct SharkKeysApp: App {
                     controller.start()
                 }
         } label: {
-            Label("SharkKeys", systemImage: "keyboard")
+            Label("Side Button Mapper", systemImage: "keyboard")
         }
         .menuBarExtraStyle(.menu)
 
-        WindowGroup("SharkKeys Settings", id: "settings") {
+        WindowGroup("Side Button Mapper Settings", id: "settings") {
             SettingsWindowView(controller: controller)
                 .task {
                     controller.start()

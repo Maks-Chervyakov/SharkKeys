@@ -1,5 +1,5 @@
 import Foundation
-import SharkKeysCore
+import SideButtonMapperCore
 
 struct CheckFailure: Error, CustomStringConvertible {
     var description: String
@@ -58,7 +58,7 @@ func testResolverIgnoresDifferentDeviceWhenTriggerCapturedSpecificDevice() throw
     settings.bindings[0].trigger = InputTrigger(
         source: .mouseButton,
         buttonNumber: 3,
-        deviceMatcher: .attackSharkX6Receiver
+        deviceMatcher: .legacyWirelessReceiver
     )
 
     let event = CapturedInputEvent(
@@ -140,7 +140,7 @@ func testSettingsRoundTrip() throws {
 
 func testMissingDefaultBindingIsRestoredDuringNormalization() throws {
     let settings = AppSettings(bindings: [
-        SharkBinding(id: .sideButtonOne, trigger: InputTrigger(source: .mouseButton, buttonNumber: 3), action: .copy)
+        SideButtonBinding(id: .sideButtonOne, trigger: InputTrigger(source: .mouseButton, buttonNumber: 3), action: .copy)
     ])
 
     let normalized = settings.normalized()
@@ -161,4 +161,4 @@ try testCustomActionWithoutHotkeyDoesNotResolve()
 try testSettingsRoundTrip()
 try testMissingDefaultBindingIsRestoredDuringNormalization()
 
-print("SharkKeysCoreChecks passed")
+print("SideButtonMapperCoreChecks passed")

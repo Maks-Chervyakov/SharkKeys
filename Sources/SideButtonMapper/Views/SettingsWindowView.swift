@@ -1,5 +1,5 @@
 import AppKit
-import SharkKeysCore
+import SideButtonMapperCore
 import SwiftUI
 
 struct SettingsWindowView: View {
@@ -27,7 +27,7 @@ struct SettingsWindowView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("SharkKeys")
+            Text("Side Button Mapper")
                 .font(.largeTitle.weight(.semibold))
             Text("External mouse side button remapper")
                 .foregroundStyle(.secondary)

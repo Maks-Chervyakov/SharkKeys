@@ -2,8 +2,8 @@
 set -euo pipefail
 
 MODE="${1:-run}"
-APP_NAME="SharkKeys"
-BUNDLE_ID="com.maksim.SharkKeys"
+APP_NAME="SideButtonMapper"
+BUNDLE_ID="com.maksim.SideButtonMapper"
 MIN_SYSTEM_VERSION="14.0"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -62,7 +62,7 @@ stage_bundle() {
   <key>CFBundleName</key>
   <string>$APP_NAME</string>
   <key>CFBundleDisplayName</key>
-  <string>$APP_NAME</string>
+  <string>Side Button Mapper</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
@@ -76,7 +76,7 @@ stage_bundle() {
   <key>NSPrincipalClass</key>
   <string>NSApplication</string>
   <key>NSInputMonitoringUsageDescription</key>
-  <string>SharkKeys listens for your Attack Shark X6 side buttons to remap them to macOS shortcuts.</string>
+  <string>Side Button Mapper listens for external mouse side buttons to remap them to macOS shortcuts.</string>
 </dict>
 </plist>
 PLIST

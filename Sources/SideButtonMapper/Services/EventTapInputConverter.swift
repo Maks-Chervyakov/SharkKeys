@@ -1,6 +1,6 @@
 import ApplicationServices
 import Foundation
-import SharkKeysCore
+import SideButtonMapperCore
 
 enum EventTapInputConverter {
     static let generatedEventMarker: Int64 = 0x53484B5953

@@ -1,9 +1,10 @@
 import Foundation
-import SharkKeysCore
+import SideButtonMapperCore
 
 final class SettingsStore {
     private let defaults: UserDefaults
-    private let key = "SharkKeys.Settings.v1"
+    private let key = "SideButtonMapper.Settings.v1"
+    private let legacyKey = "SharkKeys.Settings.v1"
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
@@ -13,14 +14,16 @@ final class SettingsStore {
     }
 
     func load() -> AppSettings {
-        guard let data = defaults.data(forKey: key) else {
+        guard let data = defaults.data(forKey: key) ?? defaults.data(forKey: legacyKey) else {
             return .defaults
         }
 
         do {
-            return try decoder.decode(AppSettings.self, from: data).normalized()
+            let settings = try decoder.decode(AppSettings.self, from: data).normalized()
+            save(settings)
+            return settings
         } catch {
-            SharkLog.app.error("Failed to decode settings: \(error.localizedDescription)")
+            AppLog.app.error("Failed to decode settings: \(error.localizedDescription)")
             return .defaults
         }
     }
@@ -30,7 +33,7 @@ final class SettingsStore {
             let data = try encoder.encode(settings.normalized())
             defaults.set(data, forKey: key)
         } catch {
-            SharkLog.app.error("Failed to encode settings: \(error.localizedDescription)")
+            AppLog.app.error("Failed to encode settings: \(error.localizedDescription)")
         }
     }
 }

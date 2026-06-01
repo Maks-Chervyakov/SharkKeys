@@ -1,7 +1,7 @@
 import AppKit
 import Combine
 import Foundation
-import SharkKeysCore
+import SideButtonMapperCore
 
 final class AppController: ObservableObject {
     @Published private(set) var settings: AppSettings
@@ -114,7 +114,7 @@ final class AppController: ObservableObject {
             }
         } catch {
             loginItemStatus = .unavailable(error.localizedDescription)
-            SharkLog.app.error("Failed to update login item: \(error.localizedDescription)")
+            AppLog.app.error("Failed to update login item: \(error.localizedDescription)")
         }
         refreshLoginItemStatus()
     }
@@ -123,10 +123,10 @@ final class AppController: ObservableObject {
         loginItemStatus = LoginItemService.status()
     }
 
-    func binding(for slot: BindingSlot) -> SharkBinding {
+    func binding(for slot: BindingSlot) -> SideButtonBinding {
         settings.normalized().bindings.first { $0.id == slot }
-            ?? SharkBinding.defaultBindings.first { $0.id == slot }
-            ?? SharkBinding(id: slot, action: .copy)
+            ?? SideButtonBinding.defaultBindings.first { $0.id == slot }
+            ?? SideButtonBinding(id: slot, action: .copy)
     }
 
     func setBindingEnabled(slot: BindingSlot, enabled: Bool) {
@@ -309,11 +309,11 @@ final class AppController: ObservableObject {
             eventTapMessage = "Event tap active"
         } catch {
             eventTapMessage = error.localizedDescription
-            SharkLog.events.error("Event tap failed: \(error.localizedDescription)")
+            AppLog.events.error("Event tap failed: \(error.localizedDescription)")
         }
     }
 
-    private func updateBinding(slot: BindingSlot, mutate: (inout SharkBinding) -> Void) {
+    private func updateBinding(slot: BindingSlot, mutate: (inout SideButtonBinding) -> Void) {
         updateSettings { settings in
             settings = settings.normalized()
             guard let index = settings.bindings.firstIndex(where: { $0.id == slot }) else {

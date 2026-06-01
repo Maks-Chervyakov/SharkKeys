@@ -32,7 +32,7 @@ struct MenuBarContentView: View {
 
             Divider()
 
-            Button("Quit SharkKeys") {
+            Button("Quit Side Button Mapper") {
                 NSApp.terminate(nil)
             }
         }

@@ -3,29 +3,29 @@
 import PackageDescription
 
 let package = Package(
-    name: "SharkKeys",
+    name: "SideButtonMapper",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "SharkKeys", targets: ["SharkKeys"]),
-        .executable(name: "SharkKeysCoreChecks", targets: ["SharkKeysCoreChecks"]),
-        .library(name: "SharkKeysCore", targets: ["SharkKeysCore"])
+        .executable(name: "SideButtonMapper", targets: ["SideButtonMapper"]),
+        .executable(name: "SideButtonMapperCoreChecks", targets: ["SideButtonMapperCoreChecks"]),
+        .library(name: "SideButtonMapperCore", targets: ["SideButtonMapperCore"])
     ],
     targets: [
         .target(
-            name: "SharkKeysCore",
-            path: "Sources/SharkKeysCore"
+            name: "SideButtonMapperCore",
+            path: "Sources/SideButtonMapperCore"
         ),
         .executableTarget(
-            name: "SharkKeys",
-            dependencies: ["SharkKeysCore"],
-            path: "Sources/SharkKeys"
+            name: "SideButtonMapper",
+            dependencies: ["SideButtonMapperCore"],
+            path: "Sources/SideButtonMapper"
         ),
         .executableTarget(
-            name: "SharkKeysCoreChecks",
-            dependencies: ["SharkKeysCore"],
-            path: "Checks/SharkKeysCoreChecks"
+            name: "SideButtonMapperCoreChecks",
+            dependencies: ["SideButtonMapperCore"],
+            path: "Checks/SideButtonMapperCoreChecks"
         )
     ]
 )

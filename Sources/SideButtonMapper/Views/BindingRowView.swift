@@ -1,4 +1,4 @@
-import SharkKeysCore
+import SideButtonMapperCore
 import SwiftUI
 
 struct BindingRowView: View {

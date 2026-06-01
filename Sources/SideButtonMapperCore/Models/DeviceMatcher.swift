@@ -25,7 +25,7 @@ public struct DeviceMatcher: Codable, Equatable, Hashable, Sendable {
         self.requiresExternalDevice = requiresExternalDevice
     }
 
-    public static let attackSharkX6Receiver = DeviceMatcher(
+    public static let legacyWirelessReceiver = DeviceMatcher(
         vendorID: 0x1d57,
         productID: 0xfa60,
         productName: "2.4G Wireless Device"

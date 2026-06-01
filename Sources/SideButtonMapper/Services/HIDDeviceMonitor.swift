@@ -1,6 +1,6 @@
 import Foundation
 import IOKit.hid
-import SharkKeysCore
+import SideButtonMapperCore
 
 struct HIDDeviceStatus: Equatable {
     var isConnected: Bool
@@ -109,7 +109,7 @@ final class HIDDeviceMonitor {
 
         let result = IOHIDManagerOpen(createdManager, IOOptionBits(kIOHIDOptionsTypeNone))
         if result != kIOReturnSuccess {
-            SharkLog.hid.error("IOHIDManagerOpen failed: \(result)")
+            AppLog.hid.error("IOHIDManagerOpen failed: \(result)")
             stop()
             return
         }

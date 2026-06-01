@@ -1,6 +1,6 @@
 import ApplicationServices
 import Foundation
-import SharkKeysCore
+import SideButtonMapperCore
 
 final class ShortcutSender {
     private let source = CGEventSource(stateID: .hidSystemState)
@@ -10,7 +10,7 @@ final class ShortcutSender {
             let keyDown = CGEvent(keyboardEventSource: source, virtualKey: hotkey.keyCode, keyDown: true),
             let keyUp = CGEvent(keyboardEventSource: source, virtualKey: hotkey.keyCode, keyDown: false)
         else {
-            SharkLog.events.error("Failed to create CGEvent for keyCode \(hotkey.keyCode)")
+            AppLog.events.error("Failed to create CGEvent for keyCode \(hotkey.keyCode)")
             return
         }
 

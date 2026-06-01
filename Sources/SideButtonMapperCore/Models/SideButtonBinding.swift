@@ -14,7 +14,7 @@ public enum BindingSlot: String, Codable, CaseIterable, Identifiable, Sendable {
     }
 }
 
-public struct SharkBinding: Codable, Equatable, Hashable, Identifiable, Sendable {
+public struct SideButtonBinding: Codable, Equatable, Hashable, Identifiable, Sendable {
     public var id: BindingSlot
     public var trigger: InputTrigger?
     public var action: ShortcutAction
@@ -32,8 +32,8 @@ public struct SharkBinding: Codable, Equatable, Hashable, Identifiable, Sendable
         self.isEnabled = isEnabled
     }
 
-    public static let defaultBindings: [SharkBinding] = [
-        SharkBinding(id: .sideButtonOne, action: .copy),
-        SharkBinding(id: .sideButtonTwo, action: .paste)
+    public static let defaultBindings: [SideButtonBinding] = [
+        SideButtonBinding(id: .sideButtonOne, action: .copy),
+        SideButtonBinding(id: .sideButtonTwo, action: .paste)
     ]
 }
